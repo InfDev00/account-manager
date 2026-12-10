@@ -1,0 +1,23 @@
+### Build ###
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+### IntelliJ IDEA ###
+.idea/
+*.iml
+out/
+
+### JDBC 접속정보 ###
+db.properties
+.env
+
+### 로컬 DB 파일 ###
+*.mv.db
+*.trace.db
+*.db
+
+### Logs ###
+*.log
+
+### Mac OS ###
+.DS_Store
