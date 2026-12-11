@@ -1,0 +1,43 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background: #f2f4f6;
+    color: #191f28;
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.container { max-width: 480px; margin: 0 auto; padding: 24px 20px 48px; }
+
+.back { display: inline-block; font-size: 24px; color: #4e5968; padding: 4px 8px 4px 0; margin-bottom: 8px; }
+
+.page-title { font-size: 26px; font-weight: 700; margin: 8px 0 20px; }
+
+.card { background: #fff; border-radius: 20px; padding: 24px; margin-bottom: 12px; }
+
+.label { font-size: 15px; color: #8b95a1; }
+.big-amount { font-size: 30px; font-weight: 700; margin-top: 6px; letter-spacing: -0.5px; }
+
+.section-title { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+
+.list { list-style: none; }
+.row { display: flex; align-items: center; gap: 14px; padding: 14px 0; }
+a.row { margin: 0 -12px; padding: 14px 12px; border-radius: 14px; transition: background .15s; }
+a.row:hover, a.row:active { background: #f2f4f6; }
+
+.avatar {
+    flex: none; width: 42px; height: 42px; border-radius: 50%;
+    background: #e8f3ff; color: #3182f6;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px; font-weight: 700;
+}
+
+.row-main { flex: 1; min-width: 0; }
+.row-title { font-size: 16px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row-sub { font-size: 13px; color: #8b95a1; margin-top: 3px; }
+.row-amount { font-size: 16px; font-weight: 600; white-space: nowrap; }
+.chevron { color: #b0b8c1; font-size: 20px; }
+
+.empty { text-align: center; color: #8b95a1; font-size: 15px; padding: 32px 0; }
