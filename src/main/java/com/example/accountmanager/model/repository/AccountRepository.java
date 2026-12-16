@@ -1,5 +1,6 @@
 package com.example.accountmanager.model.repository;
 
+import com.example.accountmanager.common.JDBCTemplateUtil;
 import com.example.accountmanager.model.dto.AccountDto;
 
 import java.sql.Connection;
@@ -55,5 +56,17 @@ public class AccountRepository {
             close(pst);
         }
         return dto;
+    }
+
+    public int createAccount(Connection conn, AccountDto dto) throws SQLException {
+        PreparedStatement pst = null;
+        try {
+            pst = conn.prepareStatement("INSERT INTO account (name, balance) VALUES (?, ?)");
+            pst.setString(1, dto.name());
+            pst.setLong(2, dto.balance());
+            return pst.executeUpdate();
+        } finally {
+            JDBCTemplateUtil.close(pst);
+        }
     }
 }
