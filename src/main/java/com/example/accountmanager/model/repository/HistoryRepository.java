@@ -57,4 +57,15 @@ public class HistoryRepository {
         }
         return list;
     }
+
+    public int deleteByAccountId(Connection conn, long accountId) throws SQLException {
+        PreparedStatement pst = null;
+        try {
+            pst = conn.prepareStatement("DELETE FROM history WHERE account_id = ?");
+            pst.setLong(1, accountId);
+            return pst.executeUpdate();
+        } finally {
+            JDBCTemplateUtil.close(pst);
+        }
+    }
 }

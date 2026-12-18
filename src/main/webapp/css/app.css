@@ -35,9 +35,96 @@ a.row:hover, a.row:active { background: #f2f4f6; }
 }
 
 .row-main { flex: 1; min-width: 0; }
+.row-title, .row-sub { display: block; }   /* span 은 inline 이라 말줄임·줄바꿈이 안 먹는다 */
 .row-title { font-size: 16px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .row-sub { font-size: 13px; color: #8b95a1; margin-top: 3px; }
 .row-amount { font-size: 16px; font-weight: 600; white-space: nowrap; }
 .chevron { color: #b0b8c1; font-size: 20px; }
 
 .empty { text-align: center; color: #8b95a1; font-size: 15px; padding: 32px 0; }
+
+/* 버튼 */
+.btn {
+    display: flex; align-items: center; justify-content: center;
+    width: 100%; height: 52px; border: none; border-radius: 14px;
+    font: inherit; font-size: 16px; font-weight: 600; cursor: pointer;
+    transition: background .15s, opacity .15s;
+}
+.btn-primary { background: #3182f6; color: #fff; }
+.btn-primary:hover { background: #1b64da; }
+.btn-primary:disabled { opacity: .5; cursor: default; }
+.btn-secondary { background: #e8f3ff; color: #3182f6; }
+.btn-secondary:hover { background: #d6e8ff; }
+
+.big-amount + .btn { margin-top: 20px; }
+
+/* 폼 */
+.form { display: flex; flex-direction: column; gap: 16px; }
+.field { display: flex; flex-direction: column; gap: 8px; }
+.input {
+    height: 52px; padding: 0 16px; border: 2px solid transparent; border-radius: 12px;
+    background: #f2f4f6; color: #191f28; font: inherit; font-size: 16px;
+    outline: none; transition: border-color .15s, background .15s;
+}
+.input:focus { border-color: #3182f6; background: #fff; }
+/* 삭제 */
+.danger-zone { margin-top: 8px; text-align: center; }
+.btn-danger-text { background: none; color: #f04452; height: 44px; font-size: 15px; }
+.btn-danger-text:hover { background: #ffeeee; }
+.btn-danger-text:disabled { color: #b0b8c1; background: none; cursor: default; }
+
+.form-error { color: #f04452; font-size: 14px; min-height: 0; }
+
+/* 오른쪽에서 열리는 시트 (<dialog>) */
+.sheet {
+    position: fixed; inset: 0 0 0 auto; margin: 0; padding: 0; border: none;
+    width: min(420px, 100%); height: 100%; max-width: none; max-height: none;
+    background: #fff; color: inherit;
+    transform: translateX(100%);
+    transition: transform .3s cubic-bezier(.2, .8, .2, 1), display .3s allow-discrete, overlay .3s allow-discrete;
+}
+.sheet[open] { transform: none; }
+@starting-style { .sheet[open] { transform: translateX(100%); } }   /* 열릴 때도 미끄러져 들어오게 */
+.sheet::backdrop { background: rgb(0 0 0 / 0); transition: background .3s, display .3s allow-discrete, overlay .3s allow-discrete; }
+.sheet[open]::backdrop { background: rgb(0 0 0 / .4); }
+@starting-style { .sheet[open]::backdrop { background: rgb(0 0 0 / 0); } }
+body:has(.sheet[open]) { overflow: hidden; }   /* 시트 뒤 페이지 스크롤 막기 */
+
+.sheet-body { height: 100%; padding: 16px 24px 24px; overflow-y: auto; gap: 24px; }
+.sheet-header { display: flex; align-items: center; justify-content: space-between; }
+.sheet-title { font-size: 22px; font-weight: 700; }
+.sheet-cta { margin-top: auto; flex: none; }   /* CTA 는 화면 맨 아래 */
+
+.icon-btn {
+    width: 40px; height: 40px; margin-right: -8px; border: none; border-radius: 50%;
+    background: none; color: #8b95a1; font-size: 18px; cursor: pointer;
+}
+.icon-btn:hover { background: #f2f4f6; }
+
+/* 금액 입력 — 큰 숫자 + 밑줄 */
+.amount-box {
+    display: flex; align-items: baseline; gap: 4px; padding: 4px 0 8px;
+    border-bottom: 2px solid #e5e8eb; transition: border-color .15s;
+}
+.amount-box:focus-within { border-color: #3182f6; }
+.amount-input, .amount-unit { font: inherit; font-size: 28px; font-weight: 700; letter-spacing: -0.5px; }
+.amount-input {
+    flex: 1; min-width: 0; border: none; outline: none; background: none;
+    color: #191f28; font-variant-numeric: tabular-nums;
+}
+.amount-input::placeholder { color: #d1d6db; }
+.amount-hint { font-size: 14px; color: #6b7684; min-height: 1.4em; }   /* 빈 줄도 높이 유지 → 칩이 들썩이지 않게 */
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+    height: 36px; padding: 0 14px; border: none; border-radius: 18px;
+    background: #f2f4f6; color: #4e5968; font: inherit; font-size: 14px; font-weight: 600;
+    cursor: pointer; transition: background .15s, transform .1s;
+}
+.chip:hover { background: #e5e8eb; }
+.chip:active { transform: scale(.96); }
+
+@media (prefers-reduced-motion: reduce) {
+    .sheet, .sheet::backdrop { transition: none; }
+}
+.form-error:empty { display: none; }
