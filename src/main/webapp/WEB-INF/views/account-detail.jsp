@@ -23,7 +23,10 @@
     </section>
 
     <section class="card">
-        <h2 class="section-title">결제 내역</h2>
+        <div class="section-head">
+            <h2 class="section-title">결제 내역</h2>
+            <button class="text-btn" type="button" data-open="history-sheet">추가</button>
+        </div>
         <c:choose>
             <c:when test="${empty histories}">
                 <p class="empty">결제 내역이 없어요</p>
@@ -31,12 +34,18 @@
             <c:otherwise>
                 <ul class="list">
                     <c:forEach var="h" items="${histories}">
+                        <c:set var="title" value="${empty h.memo() ? '결제' : h.memo()}"/>
+                        <c:set var="amount" value="${String.format('%,d', h.amount())}"/>
                         <li class="row">
                             <span class="row-main">
-                                <span class="row-title"><c:out value="${empty h.memo() ? '결제' : h.memo()}"/></span>
+                                <span class="row-title"><c:out value="${title}"/></span>
                                 <span class="row-sub">${h.createdAt().format(dtf)}</span>
                             </span>
-                            <span class="row-amount">${String.format('%,d', h.amount())}원</span>
+                            <span class="row-amount">${amount}원</span>
+                            <form class="row-action" action="${ctx}/accounts/${account.id()}/histories/${h.id()}" data-method="DELETE"
+                                  data-confirm="'<c:out value='${title}'/>' ${amount}원 내역을 삭제할까요?">
+                                <button class="icon-btn icon-btn-sm" type="submit" aria-label="<c:out value='${title}'/> 내역 삭제">✕</button>
+                            </form>
                         </li>
                     </c:forEach>
                 </ul>
@@ -85,6 +94,41 @@
 
         <p class="form-error" role="alert"></p>
         <button class="btn btn-primary sheet-cta" type="submit">저장하기</button>
+    </form>
+</dialog>
+
+<dialog class="sheet" id="history-sheet" aria-labelledby="history-sheet-title">
+    <form class="form sheet-body" action="${ctx}/accounts/${account.id()}/histories" data-method="POST">
+        <header class="sheet-header">
+            <h2 class="sheet-title" id="history-sheet-title">결제 내역 추가</h2>
+            <button class="icon-btn" type="button" data-close aria-label="닫기">✕</button>
+        </header>
+
+        <div class="field amount-field">
+            <label class="label" for="history-amount">금액</label>
+            <div class="amount-box">
+                <%-- name 없는 보이는 칸에 required → 빈 금액이면 브라우저가 제출을 막는다 --%>
+                <input class="amount-input" id="history-amount" type="text" inputmode="numeric" autocomplete="off" placeholder="0"
+                       required autofocus>
+                <span class="amount-unit">원</span>
+            </div>
+            <input type="hidden" name="amount" value="0">
+            <p class="amount-hint" aria-live="polite"></p>
+            <div class="chips">
+                <button class="chip" type="button" data-add="1000">+1천</button>
+                <button class="chip" type="button" data-add="5000">+5천</button>
+                <button class="chip" type="button" data-add="10000">+1만</button>
+                <button class="chip" type="button" data-add="50000">+5만</button>
+            </div>
+        </div>
+
+        <label class="field">
+            <span class="label">메모</span>
+            <input class="input" name="memo" maxlength="255" placeholder="예: 점심 식사">
+        </label>
+
+        <p class="form-error" role="alert"></p>
+        <button class="btn btn-primary sheet-cta" type="submit">추가하기</button>
     </form>
 </dialog>
 

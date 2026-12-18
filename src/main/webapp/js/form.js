@@ -15,9 +15,11 @@ document.querySelectorAll('form[data-method]').forEach(form => {
         e.preventDefault();
         if (form.dataset.confirm && !confirm(form.dataset.confirm)) return;
 
+        // .form-error 칸이 없는 작은 폼(내역 행 삭제 등)은 alert 로 알린다
         const error = form.querySelector('.form-error');
+        const showError = msg => error ? (error.textContent = msg) : alert(msg);
         const button = form.querySelector('button[type=submit]');
-        error.textContent = '';
+        if (error) error.textContent = '';
         button.disabled = true;
 
         try {
@@ -30,9 +32,9 @@ document.querySelectorAll('form[data-method]').forEach(form => {
                 else location.reload();
                 return;
             }
-            error.textContent = ERROR_MESSAGES[res.status] ?? '요청을 처리하지 못했어요';
+            showError(ERROR_MESSAGES[res.status] ?? '요청을 처리하지 못했어요');
         } catch {
-            error.textContent = '서버에 연결할 수 없어요';
+            showError('서버에 연결할 수 없어요');
         }
         button.disabled = false;
     });

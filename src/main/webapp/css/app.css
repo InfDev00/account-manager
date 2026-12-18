@@ -100,6 +100,24 @@ body:has(.sheet[open]) { overflow: hidden; }   /* 시트 뒤 페이지 스크롤
     background: none; color: #8b95a1; font-size: 18px; cursor: pointer;
 }
 .icon-btn:hover { background: #f2f4f6; }
+.icon-btn-sm { width: 32px; height: 32px; margin-right: -6px; font-size: 14px; color: #b0b8c1; }
+.icon-btn-sm:hover { color: #f04452; background: #ffeeee; }
+
+/* 섹션 제목 + 오른쪽 텍스트 버튼 */
+.section-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.section-head .section-title { margin-bottom: 0; }
+.text-btn {
+    height: 32px; padding: 0 10px; margin-right: -10px; border: none; border-radius: 8px;
+    background: none; color: #3182f6; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
+}
+.text-btn:hover { background: #e8f3ff; }
+
+/* 내역 행의 삭제 버튼 — 마우스가 있는 기기에선 행에 올렸을 때만 보인다 (터치 기기는 항상 보임) */
+.row-action { flex: none; }
+@media (hover: hover) {
+    .row .row-action { opacity: 0; transition: opacity .15s; }
+    .row:hover .row-action, .row:focus-within .row-action { opacity: 1; }
+}
 
 /* 금액 입력 — 큰 숫자 + 밑줄 */
 .amount-box {

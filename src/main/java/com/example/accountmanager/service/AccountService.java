@@ -8,7 +8,6 @@ import com.example.accountmanager.model.repository.HistoryRepository;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.List;
-import java.util.function.Function;
 
 public class AccountService {
     private final AccountRepository repository = new AccountRepository();
@@ -30,10 +29,7 @@ public class AccountService {
         return mapper(c -> repository.updateAccount(c, dto), "fail to update");
     }
 
-    /**
-     * 결제 내역 → 계좌 순서로 지운다 (history 가 FK 로 account 를 참조하므로 순서가 중요).
-     * 같은 Connection = 한 트랜잭션이라, 계좌 삭제가 실패하면 내역 삭제도 롤백된다.
-     */
+    // 하나의 connection끼리 트랜잭션으로 처리. autocommit이 꺼져 있으므로
     public Integer delete(long id) {
         return mapper(c -> {
             historyRepository.deleteByAccountId(c, id);
@@ -50,7 +46,7 @@ public class AccountService {
         Connection conn = JDBCTemplateUtil.getConnection();
         try {
             T result = function.apply(conn);
-            conn.commit();   // autoCommit=false 이므로 커밋하지 않으면 close 시 롤백됨
+            conn.commit();
             return result;
         } catch (SQLException e) {
             try {

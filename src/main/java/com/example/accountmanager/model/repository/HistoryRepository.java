@@ -68,4 +68,32 @@ public class HistoryRepository {
             JDBCTemplateUtil.close(pst);
         }
     }
+
+    public int createHistory(Connection conn, HistoryDto dto) throws SQLException {
+        PreparedStatement pst = null;
+        try {
+            pst = conn.prepareStatement("""
+                    INSERT INTO history (account_id, amount, memo) VALUES (?,?,?)
+                    """);
+            pst.setLong(1, dto.accountId());
+            pst.setLong(2, dto.amount());
+            pst.setString(3, dto.memo());
+            return pst.executeUpdate();
+        } finally {
+            JDBCTemplateUtil.close(pst);
+        }
+    }
+
+    // account_id도 조건에 넣어 다른 계좌의 내역을 지우지 못하게 한다
+    public int delete(Connection conn, long accountId, long id) throws SQLException {
+        PreparedStatement pst = null;
+        try {
+            pst = conn.prepareStatement("DELETE FROM history WHERE id = ? AND account_id = ?");
+            pst.setLong(1, id);
+            pst.setLong(2, accountId);
+            return pst.executeUpdate();
+        } finally {
+            JDBCTemplateUtil.close(pst);
+        }
+    }
 }
